@@ -351,7 +351,7 @@
 
   // ---------- Page text, info sheet, order button ----------
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  document.title = DISH.name + ' · ' + RESTAURANT.name;
+  document.title = DISH.name + ' · ' + RESTAURANT.name + ' · fast-v3';
   $('dname').textContent = DISH.name;
   // Fixed AR label: text comes from dishes.js, so changing name/price there changes this label too - no new picture needed.
   $('hudadd').setAttribute('data-add', key);
@@ -499,13 +499,8 @@
     heroDone();
   });
   mv.setAttribute('src', modelUrl);   // optional: separate iPhone model (glbIos: '...' in dishes.js)
-  // FAST-LOAD TEST: download both engine files at the same time (they still
-  // run in order), and start engine now in parallel with dish, not after it.
-  ['libs/aframe.min.js', 'libs/mindar-image-aframe.prod.js', DISH.mind].forEach(u => {
-    if (!u) return;
-    try { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = u; l.crossOrigin = 'anonymous'; document.head.appendChild(l); } catch (e) {}
-  });
-  if (!isIOS || PRELOAD_AR_ON_IOS) startEngine();
+  // FAST-LOAD TEST v3: dish page keeps original proven engine start
+  // (after dish loads). Speed gain comes from menu-page background download.
   setTimeout(() => { if (!heroFinished && (!isIOS || PRELOAD_AR_ON_IOS || wantAR)) startEngine(); }, 25000);   // safety: do not wait forever on a very slow connection
 
   // Android: ask the browser whether this phone supports AR (ARCore). If not, the button stays hidden.
