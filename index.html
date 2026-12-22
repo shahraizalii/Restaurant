@@ -59,7 +59,7 @@
   /* ===== FIXED AR LABEL - change this to move / resize the label yourself =====
      top:    bigger number = lower on the screen, smaller = higher
      font-size: bigger = bigger text. padding: space inside the glass box. */
-  #arlabel { display: none; position: fixed; top: calc(96px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  #arlabel { display: none !important; position: fixed; top: calc(96px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
              z-index: 14; pointer-events: none; text-align: center; padding: 8px 18px; border-radius: 14px;
              background: rgba(0,0,0,.55); border: 1px solid #FFC20F; color: #fff; font-weight: 700; font-size: 1.05rem; line-height: 1.25;
              white-space: nowrap; max-width: 92vw; }
@@ -351,7 +351,7 @@
 
   // ---------- Page text, info sheet, order button ----------
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  document.title = DISH.name + ' · ' + RESTAURANT.name + ' · fast-v3';
+  document.title = DISH.name + ' · ' + RESTAURANT.name + ' · fast-v4';
   $('dname').textContent = DISH.name;
   // Fixed AR label: text comes from dishes.js, so changing name/price there changes this label too - no new picture needed.
   $('hudadd').setAttribute('data-add', key);
@@ -564,7 +564,7 @@
   // ============================================================
   function buildScene() {
     const rot = DISH.rotation || '90 0 0';
-    const pos = DISH.position || '0 0 0.02';
+    const pos = DISH.position || '0 0 0.01';
     const sc  = DISH.scale    || '2 2 2';
 
     document.body.insertAdjacentHTML('beforeend', `
@@ -596,7 +596,7 @@
       animation__spin="property: rotation; from: 0 0 0; to: 0 0 360; dur: 1500; easing: easeOutCubic; startEvents: popstart">
       <a-entity
         id="zoom"
-        animation__float="property: position; from: 0 0 0; to: 0 0 0.03; dur: 3000; dir: alternate; loop: true; easing: easeInOutSine">
+        animation__float="property: position; from: 0 0 0; to: 0 0 0; dur: 3000; dir: alternate; loop: true; easing: easeInOutSine">
         <a-entity id="tilt">
           <a-entity id="spin">
 
@@ -661,11 +661,11 @@
           <!-- Soft shadow under the pizza -->
           <a-plane
             src="dishes/shadow.png"
-            position="0 0 -0.23"
+            position="0 0 -0.01"
             width="1.10"
             height="1.10"
             transparent="true"
-            material="transparent: true; opacity: 0.65; depthWrite: false">
+            material="transparent: true; opacity: 0.80; depthWrite: false">
           </a-plane>
 
           <!-- Dark shadow inside, at the bottom of the pizza.
@@ -674,11 +674,11 @@
                and the pizza looks grounded. -->
           <a-plane
             src="dishes/shadow.png"
-            position="0 0 -0.18"
+            position="0 0 0"
             width="0.80"
             height="0.80"
             transparent="true"
-            material="transparent: true; opacity: 0.85; depthWrite: false">
+            material="transparent: true; opacity: 0.95; depthWrite: false">
           </a-plane>
 
 
@@ -877,7 +877,7 @@
     const T = AFRAME.THREE, D2R = Math.PI / 180;
     const pop = $('pop'), tilt = $('tilt'), spin = $('spin'), zoom = $('zoom'), t0 = $('t0'), dbtn = $('detach');
     let found = false, detached = false, gone = true, goneTimer = null, moveMode = false;
-    let spinOn = true;   // v49: 360 button - pizza spins by itself when ON, stops when OFF
+    let spinOn = false;   // 360 OFF by default, tap button to spin   // v49: 360 button - pizza spins by itself when ON, stops when OFF
     const sbtn = $('spin360');
     const paintSpinBtn = () => { sbtn.style.background = spinOn ? '#FFC20F' : 'rgba(0,0,0,.55)'; sbtn.style.color = spinOn ? '#000' : '#fff'; };
     sbtn.onclick = () => { spinOn = !spinOn; paintSpinBtn(); };
